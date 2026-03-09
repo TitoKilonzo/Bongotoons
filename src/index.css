@@ -1,0 +1,259 @@
+/* ── BRAND VARIABLES ── */
+:root {
+  --orange:   #D4621A;
+  --gold:     #E8A832;
+  --purple:   #8B5CF6;
+  --dark:     #120D1A;
+  --surface:  #1C1528;
+  --card:     #231B33;
+  --border:   #2E2240;
+  --text:     #F5F0FF;
+  --muted:    #9B8FB5;
+  --dim:      #5A4F72;
+  --red:      #EF4444;
+  --green:    #10B981;
+  --script:   'Dancing Script', cursive;
+  --sans:     'Nunito', sans-serif;
+}
+
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--sans);
+  background: var(--dark);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--sans); border: none; outline: none; }
+input, textarea, select {
+  font-family: var(--sans);
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+}
+img { max-width: 100%; display: block; }
+video { display: block; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideRight {
+  from { transform: translateX(-20px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 1; }
+  100% { transform: scale(4); opacity: 0; }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(232,168,50,0.3); }
+  50%       { box-shadow: 0 0 40px rgba(232,168,50,0.7); }
+}
+@keyframes progressBar {
+  from { width: 0%; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── UTILITY CLASSES ── */
+.animate-fadeUp    { animation: fadeUp 0.6s ease both; }
+.animate-fadeIn    { animation: fadeIn 0.4s ease both; }
+.animate-float     { animation: float 4s ease-in-out infinite; }
+.animate-pulse     { animation: pulse 2s ease-in-out infinite; }
+.animate-glow      { animation: glow 2.5s ease-in-out infinite; }
+
+/* Stagger delays */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ── GRADIENT TEXT ── */
+.grad-text {
+  background: linear-gradient(135deg, var(--orange), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.grad-text-purple {
+  background: linear-gradient(135deg, var(--gold), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5rem; padding: 0.65rem 1.6rem;
+  border-radius: 50px; font-weight: 800;
+  font-size: 0.9rem; letter-spacing: 0.3px;
+  transition: all 0.2s; cursor: pointer; border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange), var(--gold));
+  color: white;
+  box-shadow: 0 4px 20px rgba(212,98,26,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(212,98,26,0.5);
+}
+.btn-secondary {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--purple); transform: translateY(-2px); }
+.btn-ghost {
+  background: rgba(255,255,255,0.06); color: var(--text);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); }
+.btn-danger { background: var(--red); color: white; }
+.btn-danger:hover { opacity: 0.85; }
+.btn-sm { padding: 0.4rem 1rem; font-size: 0.8rem; }
+.btn-lg { padding: 0.9rem 2.4rem; font-size: 1rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+/* ── FORM ELEMENTS ── */
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-label {
+  font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted);
+}
+.form-input {
+  width: 100%; padding: 0.8rem 1rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text);
+  font-size: 0.95rem; font-family: var(--sans);
+  transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--purple); outline: none; }
+.form-input::placeholder { color: var(--dim); }
+.form-error {
+  font-size: 0.78rem; color: var(--red);
+  font-weight: 600; margin-top: 0.2rem;
+}
+.form-select {
+  width: 100%; padding: 0.8rem 1rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text);
+  font-size: 0.95rem; font-family: var(--sans);
+  appearance: none; cursor: pointer;
+}
+.form-select:focus { border-color: var(--purple); outline: none; }
+.form-textarea {
+  width: 100%; padding: 0.8rem 1rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text);
+  font-size: 0.95rem; font-family: var(--sans);
+  resize: vertical; min-height: 100px;
+}
+.form-textarea:focus { border-color: var(--purple); outline: none; }
+.form-textarea::placeholder { color: var(--dim); }
+
+/* ── CARD ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.card-body { padding: 1.5rem; }
+
+/* ── BADGE ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.22rem 0.65rem; border-radius: 50px;
+  font-size: 0.68rem; font-weight: 900;
+  letter-spacing: 0.8px; text-transform: uppercase;
+}
+.badge-orange { background: rgba(212,98,26,0.2); color: var(--orange); }
+.badge-gold   { background: rgba(232,168,50,0.2); color: var(--gold); }
+.badge-purple { background: rgba(139,92,246,0.2); color: var(--purple); }
+.badge-green  { background: rgba(16,185,129,0.2); color: var(--green); }
+.badge-red    { background: rgba(239,68,68,0.2); color: var(--red); }
+
+/* ── SKELETON LOADER ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--card) 25%, var(--border) 50%, var(--card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ── SECTION LABELS ── */
+.sec-eyebrow {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; font-weight: 900;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.6rem;
+}
+.sec-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--gold); display: block; }
+.sec-title {
+  font-weight: 900; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.1; letter-spacing: -0.5px;
+}
+
+/* ── SCROLLABLE ROW ── */
+.scroll-row {
+  display: flex; gap: 1rem; overflow-x: auto;
+  padding-bottom: 0.5rem; scrollbar-width: none;
+}
+.scroll-row::-webkit-scrollbar { display: none; }
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2rem; width: 100%;
+  max-width: 500px; max-height: 90vh; overflow-y: auto;
+  animation: fadeUp 0.3s ease;
+}
+
+/* ── TOAST (react-hot-toast overrides) ── */
+.toast-container { z-index: 9999 !important; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+@media (min-width: 769px) {
+  .hide-desktop { display: none !important; }
+}
